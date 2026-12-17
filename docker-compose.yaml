@@ -1,16 +1,16 @@
 services:
   postgres:
     image: postgres:17-alpine
-    enviroment:
-      POSTGRES_USER: pulse
-      POSTGRES_PASSWORD: pulse
-      POSTGRES_DB: pulse
+    environment:
+      POSTGRES_USER: chirpNet
+      POSTGRES_PASSWORD: chirpNet
+      POSTGRES_DB: chirpNet
     ports:
       - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgres/data
-    healtcheck:
-      test: ["CMD-SHELL", "pg_isready -U pulse"]
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chirpNet -d chirpNet"]
       interval: 2s
       timeout: 2s
       retries: 15

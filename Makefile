@@ -1,4 +1,4 @@
-DATABASE_URL ?= postgres://pulse:pulse@localhost:5432/pulse?sslmode=disable&connect_timeout=5
+DATABASE_URL ?= postgres://chirpNet:chirpNet@localhost:5432/chirpNet?sslmode=disable&connect_timeout=5
 export DATABASE_URL
 
 .PHONY: up down run test
@@ -10,8 +10,9 @@ down:
 	docker compose down
 
 run:
+	go mod tidy
 	go build -o bin/api ./cmd/api
-	./bin/api
+	./bin/api 2>&1 | jq
 
 test:
-	go test -race ./...a
+	go test -race ./...
